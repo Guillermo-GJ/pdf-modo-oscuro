@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "PDF modo oscuro",
+  "version": "1.0.0",
+  "description": "Crea copias de PDFs en modo oscuro (fondo gris, texto claro) manteniendo el texto seleccionable.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "action": {
+    "default_title": "PDF modo oscuro",
+    "default_icon": "icons/icon.svg"
+  },
+  "background": {
+    "scripts": [
+      "lib/pdf-lib.min.js",
+      "darken.js",
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "storage"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pdf-modo-oscuro@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

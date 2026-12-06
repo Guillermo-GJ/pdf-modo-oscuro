@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>PDF modo oscuro</title>
+<link rel="icon" href="icons/icon.svg">
+<style>
+  :root { color-scheme: dark; --bg:#1b1b1b; --panel:#242424; --line:#3a3a3a; --text:#e4e4e4; --muted:#a0a0a0; --accent:#8fb8ff; --ok:#7fd49b; --err:#ff8f8f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 680px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  p.sub { color: var(--muted); margin: 0 0 24px; }
+  .nota { background:#2d2a1e; border:1px solid #5a5032; border-radius:8px; padding:10px 14px; margin-bottom:20px; }
+  .nota[hidden] { display:none; }
+  label.drop { display:block; border:2px dashed var(--line); border-radius:12px; padding:40px 20px; text-align:center; cursor:pointer; background:var(--panel); transition:border-color .15s, background .15s; }
+  label.drop:hover, label.drop.over { border-color: var(--accent); background:#262b33; }
+  label.drop strong { display:block; font-size:17px; margin-bottom:4px; }
+  label.drop span { color: var(--muted); }
+  input[type=file] { display:none; }
+  .tema { display:flex; gap:8px; align-items:center; margin: 20px 0; flex-wrap: wrap; }
+  .tema span { color: var(--muted); margin-right: 4px; }
+  .tema label { display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:4px 12px 4px 6px; cursor:pointer; }
+  .tema label:has(input:checked) { border-color: var(--accent); }
+  .tema input { display:none; }
+  .sw { width:18px; height:18px; border-radius:50%; border:1px solid #666; }
+  ul { list-style:none; padding:0; margin: 0; }
+  li { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+  li .nombre { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  li .estado { color: var(--muted); flex-shrink:0; }
+  li.ok .estado { color: var(--ok); }
+  li.err .estado { color: var(--err); }
+  footer { color: var(--muted); font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PDF modo oscuro</h1>
+  <p class="sub">Elige o arrastra uno o varios PDFs. Se descarga una copia en modo oscuro de cada uno; los originales no se tocan.</p>
+
+  <div class="nota" id="nota" hidden></div>
+
+  <label class="drop" id="drop">
+    <strong>Arrastra aquí tus PDFs</strong>
+    <span>o haz clic para elegirlos</span>
+    <input type="file" id="files" accept="application/pdf,.pdf" multiple>
+  </label>
+
+  <div class="tema" id="tema">
+    <span>Tono:</span>
+  </div>
+
+  <ul id="lista"></ul>
+
+  <footer>El texto sigue siendo seleccionable. Los colores del documento se invierten (p. ej. el rojo se ve cian).</footer>
+</main>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="darken.js"></script>
+<script src="converter.js"></script>
+</body>
+</html>
