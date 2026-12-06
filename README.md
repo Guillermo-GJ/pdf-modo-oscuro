@@ -1,66 +1,66 @@
-# PDF modo oscuro
+# PDF Dark Mode (PDF modo oscuro)
 
-Extensión de Firefox que crea copias de tus PDFs en **modo oscuro** (fondo gris oscuro, texto claro) **sin convertirlos en imágenes**: el texto sigue siendo seleccionable y buscable, y el archivo apenas cambia de tamaño.
+A Firefox extension that creates **dark mode** copies of your PDFs (dark grey background, light text) **without turning pages into images**: text stays selectable and searchable, and the file size barely changes.
 
-Firmada por Mozilla a través de addons.mozilla.org.
+Signed by Mozilla through addons.mozilla.org.
 
-![Antes y después](docs/antes-despues.png)
+![Before and after](docs/before-after.png)
 
-## Instalación
+## Installation
 
-1. Descarga `pdf-modo-oscuro-1.0.0.xpi` desde la página de [Releases](../../releases/latest).
-2. Ábrelo con Firefox (o arrástralo a una ventana de Firefox) y acepta la instalación.
+1. Download `pdf-modo-oscuro-1.0.0.xpi` from the [Releases](../../releases/latest) page.
+2. Open it with Firefox (or drag it onto a Firefox window) and accept the installation.
 
-Requiere Firefox 140 o superior.
+Requires Firefox 140 or later. The user interface is in Spanish.
 
-## Uso
+## Usage
 
-- **PDF abierto en una web**: pulsa el botón de la extensión en la barra y se descarga directamente la versión oscura (`nombre (modo oscuro).pdf`).
-- **PDF de tu ordenador o cualquier otra página**: el botón abre el conversor, donde puedes arrastrar uno o varios PDFs a la vez.
-- **Tono**: en el conversor puedes elegir entre *Gris oscuro*, *Negro* o *Gris medio*. La elección se recuerda también para el botón de la barra.
+- **PDF opened from a website**: click the extension button in the toolbar and the dark version is downloaded right away (`name (modo oscuro).pdf`).
+- **PDF from your computer, or any other page**: the button opens the converter page, where you can drag and drop one or several PDFs at once.
+- **Tone**: in the converter you can choose *Dark grey*, *Black* or *Medium grey*. The choice is also remembered for the toolbar button.
 
-Los originales nunca se modifican: siempre se descarga una copia nueva.
+Original files are never modified: a new copy is always downloaded.
 
-## Cómo funciona
+## How it works
 
-Lo habitual en este tipo de herramientas es renderizar cada página como imagen e invertir los colores, lo que hace que el PDF pese mucho más y que el texto deje de poder seleccionarse.
+Most tools of this kind render each page as an image and invert its colours. The result is a much heavier PDF whose text can no longer be selected.
 
-Esta extensión, en cambio, modifica el propio PDF con [pdf-lib](https://pdf-lib.js.org/). A cada página le añade unas capas rectangulares del tamaño de la página que usan **modos de fusión** del estándar PDF:
+This extension edits the PDF itself using [pdf-lib](https://pdf-lib.js.org/). It adds page-sized rectangles to every page that use the PDF standard's **blend modes**:
 
-1. Un fondo blanco opaco **debajo** del contenido, para que la inversión cubra toda la página.
-2. Encima de todo, un rectángulo blanco en modo **`Difference`**, que invierte los colores (blanco → negro, negro → blanco).
-3. Un rectángulo gris en modo **`Multiply`**, que baja el texto de blanco puro a gris claro (menos contraste, más cómodo de leer).
-4. Un rectángulo gris en modo **`Screen`**, que sube el fondo de negro puro al gris oscuro elegido.
+1. An opaque white background **under** the content, so the inversion covers the whole page.
+2. On top of everything, a white rectangle in **`Difference`** mode, which inverts colours (white → black, black → white).
+3. A grey rectangle in **`Multiply`** mode, which brings text down from pure white to light grey (less glare, easier to read).
+4. A grey rectangle in **`Screen`** mode, which lifts the background from pure black to the chosen dark grey.
 
-El contenido original (texto, vectores, fuentes) queda intacto debajo, así que todo sigue siendo texto real. Ver [`src/darken.js`](src/darken.js).
+The original content (text, vector graphics, fonts) stays untouched underneath, so everything is still real text. See [`src/darken.js`](src/darken.js).
 
-> Como se invierten los colores, los colores del documento cambian a su complementario (por ejemplo, el rojo se ve cian).
+> Because colours are inverted, coloured elements turn into their complement (red becomes cyan, for example).
 
-## Estructura
+## Project structure
 
 ```
 src/
-├── manifest.json     # Manifest V3
-├── background.js     # Botón de la barra: convierte el PDF de la pestaña o abre el conversor
-├── darken.js         # Conversión a modo oscuro (modos de fusión con pdf-lib)
-├── converter.html    # Página del conversor (arrastrar y soltar)
+├── manifest.json       # Manifest V3
+├── background.js       # Toolbar button: converts the tab's PDF or opens the converter
+├── darken.js           # Dark mode conversion (blend modes with pdf-lib)
+├── converter.html      # Converter page (drag and drop)
 ├── converter.js
 ├── icons/icon.svg
 └── lib/pdf-lib.min.js  # pdf-lib (MIT)
 ```
 
-## Desarrollo
+## Development
 
-1. Clona el repo.
-2. En Firefox, abre `about:debugging` → **Este Firefox** → **Cargar complemento temporal…** y elige `src/manifest.json`.
-3. Tras cada cambio, pulsa **Recargar** en esa misma página.
+1. Clone the repo.
+2. In Firefox, open `about:debugging` → **This Firefox** → **Load Temporary Add-on…** and select `src/manifest.json`.
+3. After each change, click **Reload** on that same page.
 
-Para empaquetarlo:
+To package it:
 
 ```bash
 cd src && zip -r ../pdf-modo-oscuro.zip . -x '.*'
 ```
 
-## Licencia
+## License
 
-[MIT](LICENSE). Incluye [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT, © Andrew Dillon).
+[MIT](LICENSE). Bundles [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT, © Andrew Dillon).
